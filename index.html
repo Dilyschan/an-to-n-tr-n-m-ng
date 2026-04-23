@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Văn Hóa Mạng Lành Mạnh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Nunito', 'sans-serif'],
+                        body: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+                        accent: { 50: '#fdf4ff', 100: '#fae8ff', 200: '#f5d0fe', 300: '#f0abfc', 400: '#e879f9', 500: '#d946ef', 600: '#c026d3' },
+                        safe: { light: '#dcfce7', DEFAULT: '#22c55e', dark: '#15803d' },
+                        danger: { light: '#fee2e2', DEFAULT: '#ef4444', dark: '#b91c1c' },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Quicksand', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        .card-float {
+            animation: floatCard 3s ease-in-out infinite;
+        }
+        .card-float-delay { animation-delay: 1s; }
+        .card-float-delay2 { animation-delay: 2s; }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.6); }
+        }
+
+        .animate-slide-up { animation: slideUp 0.6s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.4s ease-out forwards; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+        .section-hidden { opacity: 0; transform: translateY(30px); transition: all 0.7s ease-out; }
+        .section-visible { opacity: 1; transform: translateY(0); }
+
+        .traffic-light-btn {
+            transition: all 0.3s ease;
+        }
+        .traffic-light-btn:hover {
+            transform: scale(1.05);
+        }
+        .traffic-light-btn:active {
+            transform: scale(0.95);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(102, 126, 234, 0.5), 0 0 20px rgba(118, 75, 162, 0.3);
+        }
+
+        .lock-icon {
+            animation: lockPulse 2s ease-in-out infinite;
+        }
+        @keyframes lockPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .scenario-card {
+            transition: all 0.4s ease;
+        }
+        .scenario-card.answered-green {
+            background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+            border-color: #22c55e;
+        }
+        .scenario-card.answered-red {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border-color: #ef4444;
+        }
+
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 120px;
+            color: rgba(255,255,255,0.15);
+            font-family: Georgia, serif;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: bubbleFloat 6s ease-in-out infinite;
+        }
+        @keyframes bubbleFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .diary-input:focus {
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 4px; }
+
+        .toast {
+            animation: toastIn 0.4s ease-out, toastOut 0.4s ease-in 2.6s forwards;
+        }
+        @keyframes toastIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes toastOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-lg hero-gradient flex items-center justify-center">
+                        <i data-lucide="globe" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="font-heading font-800 text-lg bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Văn Hóa Mạng</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm font-semibold">
+                    <a href="#muctieu" class="nav-link text-gray-600 hover:text-indigo-600">Mục tiêu</a>
+                    <a href="#quytac" class="nav-link text-gray-600 hover:text-indigo-600">Quy tắc</a>
+                    <a href="#nengkhoong" class="nav-link text-gray-600 hover:text-indigo-600">Nên & Không</a>
+                    <a href="#trochoi" class="nav-link text-gray-600 hover:text-indigo-600">Trò chơi</a>
+                    <a href="#hoatdong" class="nav-link text-gray-600 hover:text-indigo-600">Hoạt động</a>
+                    <a href="#nhatky" class="nav-link text-gray-600 hover:text-indigo-600">Nhật ký</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-3 space-y-2">
+                <a href="#muctieu" class="block py-2 px-3 rounded-lg text-sm font-semibold text-gray-600 hover:bg-indigo-50 hover:text-indigo-600">Mục tiêu</a>
+                <a href="#quytac" class="block py-2 px-3 rounded-lg text-sm font-semibold text-gray-600 hover:bg-indigo-50 hover:text-indigo-600">Quy tắc</a>
+                <a href="#nengkhoong" class="block py-2 px-3 rounded-lg text-sm font-semibold text-gray-600 hover:bg-indigo-50 hover:text-indigo-600">Nên & Không</a>
+                <a href="#trochoi" class="block py-2 px-3 rounded-lg text-sm font-semibold text-gray-600 hover:bg-indigo-50 hover:text-indigo-600">Trò chơi</a>
+                <a href="#hoatdong" class="block py-2 px-3 rounded-lg text-sm font-semibold text-gray-600 hover:bg-indigo-50 hover:text-indigo-600">Hoạt động</a>
+                <a href="#nhatky" class="block py-2 px-3 rounded-lg text-sm font-semibold text-gray-600 hover:bg-indigo-50 hover:text-indigo-600">Nhật ký</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center relative overflow-hidden pt-16">
+        <div class="bubble w-40 h-40 bg-white top-20 left-10"></div>
+        <div class="bubble w-60 h-60 bg-white bottom-20 right-20" style="animation-delay:2s"></div>
+        <div class="bubble w-32 h-32 bg-white top-1/2 right-1/3" style="animation-delay:4s"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 mb-6 text-sm font-semibold">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        Bài học An toàn Trực tuyến
+                    </div>
+                    <h1 class="font-heading font-900 text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+                        Xây Dựng<br>
+                        <span class="text-yellow-300">Văn Hóa</span> &<br>
+                        <span class="text-pink-300">Lối Sống Lành Mạnh</span><br>
+                        Trên Mạng Xã Hội
+                    </h1>
+                    <p class="text-lg text-white/80 mb-8 max-w-lg">Học cách sử dụng mạng xã hội an toàn, thông thái và có trách nhiệm — để Internet là nơi lan tỏa điều tốt đẹp! 🌟</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#trochoi" class="inline-flex items-center gap-2 bg-white text-indigo-700 font-bold px-6 py-3 rounded-xl hover:bg-yellow-300 transition-all hover:scale-105">
+                            <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                            Chơi Ngay
+                        </a>
+                        <a href="#muctieu" class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white font-bold px-6 py-3 rounded-xl hover:bg-white/30 transition-all border border-white/30">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                            Khám Phá
+                        </a>
+                    </div>
+                </div>
+                <div class="hidden md:flex justify-center">
+                    <div class="relative">
+                        <!-- Floating cards -->
+                        <div class="card-float bg-white rounded-2xl shadow-2xl p-5 w-64 mb-4">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+                                    <i data-lucide="thumbs-up" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <span class="font-bold text-green-700">Nên đăng ✅</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Kiến thức học tập, sở thích, lời chúc tốt đẹp</p>
+                        </div>
+                        <div class="card-float card-float-delay bg-white rounded-2xl shadow-2xl p-5 w-64 ml-16 mb-4">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                                    <i data-lucide="thumbs-down" class="w-5 h-5 text-red-600"></i>
+                                </div>
+                                <span class="font-bold text-red-700">Không nên đăng ❌</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Thông tin nhạy cảm, lời lẽ trêu chọc, tin đồn</p>
+                        </div>
+                        <div class="card-float card-float-delay2 bg-white rounded-2xl shadow-2xl p-5 w-64">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center lock-icon">
+                                    <i data-lucide="lock" class="w-5 h-5 text-indigo-600"></i>
+                                </div>
+                                <span class="font-bold text-indigo-700">Bảo mật 🔒</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Không tiết lộ địa chỉ, mật khẩu, thông tin cá nhân</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Wave divider -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 50L48 45C96 40 192 30 288 35C384 40 480 60 576 65C672 70 768 60 864 50C960 40 1056 30 1152 35C1248 40 1344 60 1392 70L1440 80V100H0V50Z" fill="#f9fafb"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Mục tiêu -->
+    <section id="muctieu" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 section-hidden">
+                <span class="inline-block bg-indigo-100 text-indigo-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">🎯 MỤC TIÊU BÀI HỌC</span>
+                <h2 class="font-heading font-900 text-3xl sm:text-4xl text-gray-800">Chúng Sẽ Học Được Gì?</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="section-hidden bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-blue-500">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="brain" class="w-7 h-7 text-blue-600"></i>
+                    </div>
+                    <h3 class="font-heading font-800 text-xl mb-3 text-blue-800">Kiến Thức</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i>Hiểu khái niệm "Văn hóa mạng"</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i>Nhận biết nội dung an toàn / nguy hiểm</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i>Các hoạt động học tập có ích trên Internet</li>
+                    </ul>
+                </div>
+                <div class="section-hidden bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-purple-500" style="transition-delay: 0.15s">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="zap" class="w-7 h-7 text-purple-600"></i>
+                    </div>
+                    <h3 class="font-heading font-800 text-xl mb-3 text-purple-800">Kỹ Năng</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>Bảo mật thông tin cá nhân</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>Suy nghĩ trước khi "Post"</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-purple-500 shrink-0 mt-0.5"></i>Chọn lọc nội dung lành mạnh</li>
+                    </ul>
+                </div>
+                <div class="section-hidden bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-pink-500" style="transition-delay: 0.3s">
+                    <div class="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center mb-5">
+                        <i data-lucide="heart" class="w-7 h-7 text-pink-600"></i>
+                    </div>
+                    <h3 class="font-heading font-800 text-xl mb-3 text-pink-800">Thái Độ</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-pink-500 shrink-0 mt-0.5"></i>Tôn trọng người khác trên không gian ảo</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-pink-500 shrink-0 mt-0.5"></i>Có trách nhiệm với lời nói trực tuyến</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-pink-500 shrink-0 mt-0.5"></i>Hành động có trách nhiệm trên mạng</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quy tắc Vàng -->
+    <section id="quytac" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 section-hidden">
+                <span class="inline-block bg-yellow-100 text-yellow-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">⭐ QUY TẮC VÀNG</span>
+                <h2 class="font-heading font-900 text-3xl sm:text-4xl text-gray-800">3 Quy Tắc Khi Sử Dụng Mạng</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tôn trọng -->
+                <div class="section-hidden group relative bg-gradient-to-br from-rose-50 to-pink-50 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all border border-pink-100 overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-pink-200/30 rounded-full -mr-8 -mt-8"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="heart-handshake" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="inline-block bg-pink-200 text-pink-800 font-bold text-xs px-3 py-1 rounded-full mb-3">QUY TẮC 1</div>
+                        <h3 class="font-heading font-800 text-2xl mb-3 text-pink-800">Tôn Trọng</h3>
+                        <p class="text-gray-600 leading-relaxed">Không tự ý chỉnh sửa, đăng ảnh người khác khi <strong>chưa được phép</strong>. Mọi người đều có quyền riêng tư!</p>
+                    </div>
+                </div>
+                <!-- Suy nghĩ -->
+                <div class="section-hidden group relative bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all border border-yellow-100 overflow-hidden" style="transition-delay: 0.15s">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-200/30 rounded-full -mr-8 -mt-8"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-yellow-500 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i data-lucide="message-circle-warning" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="inline-block bg-yellow-200 text-yellow-800 font-bold text-xs px-3 py-1 rounded-full mb-3">QUY TẮC 2</div>
+                        <h3 class="font-heading font-800 text-2xl mb-3 text-yellow-800">Suy Nghĩ</h3>
+                        <p class="text-gray-600 leading-relaxed">Luôn tự hỏi <strong>"Nội dung này có làm ai buồn không?"</strong> trước khi đăng. Hãy đặt mình vào vị trí người khác!</p>
+                    </div>
+                </div>
+                <!-- Bảo mật -->
+                <div class="section-hidden group relative bg-gradient-to-br from-indigo-50 to-blue-50 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all border border-indigo-100 overflow-hidden" style="transition-delay: 0.3s">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-200/30 rounded-full -mr-8 -mt-8"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-indigo-500 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform lock-icon">
+                            <i data-lucide="lock" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <div class="inline-block bg-indigo-200 text-indigo-800 font-bold text-xs px-3 py-1 rounded-full mb-3">QUY TẮC 3</div>
+                        <h3 class="font-heading font-800 text-2xl mb-3 text-indigo-800">Bảo Mật</h3>
+                        <p class="text-gray-600 leading-relaxed">Tuyệt đối không tiết lộ: <strong>Địa chỉ nhà, Số điện thoại, Mật khẩu, Số thẻ ngân hàng</strong> của bố mẹ!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảo mật chi tiết -->
+            <div class="mt-12 section-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-purple-700 rounded-2xl p-8 md:p-12 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -mr-16 -mt-16"></div>
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full -ml-12 -mb-12"></div>
+                    <div class="relative z-10">
+                        <h3 class="font-heading font-800 text-2xl mb-6 flex items-center gap-3">
+                            <i data-lucide="shield-alert" class="w-7 h-7"></i>
+                            Thông Tin Tuyệt Đối Không Tiết Lộ
+                        </h3>
+                        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center hover:bg-white/20 transition">
+                                <i data-lucide="home" class="w-8 h-8 mx-auto mb-2 text-red-300"></i>
+                                <p class="font-bold">Địa chỉ nhà</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center hover:bg-white/20 transition">
+                                <i data-lucide="phone" class="w-8 h-8 mx-auto mb-2 text-red-300"></i>
+                                <p class="font-bold">Số điện thoại</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center hover:bg-white/20 transition">
+                                <i data-lucide="key-round" class="w-8 h-8 mx-auto mb-2 text-red-300"></i>
+                                <p class="font-bold">Mật khẩu</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center hover:bg-white/20 transition">
+                                <i data-lucide="credit-card" class="w-8 h-8 mx-auto mb-2 text-red-300"></i>
+                                <p class="font-bold">Số thẻ ngân hàng</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nên & Không Nên -->
+    <section id="nengkhoong" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 section-hidden">
+                <span class="inline-block bg-green-100 text-green-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">👍 NÊN & 👎 KHÔNG NÊN</span>
+                <h2 class="font-heading font-900 text-3xl sm:text-4xl text-gray-800">Nội Dung Đăng Tải Trên Mạng</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- NÊN -->
+                <div class="section-hidden bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg border border-green-200">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                            <i data-lucide="thumbs-up" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-heading font-800 text-2xl text-green-800">NÊN Đăng ✅</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center shrink-0">😊</div>
+                            <span class="font-semibold text-gray-700">Hình ảnh vui vẻ, tích cực</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center shrink-0">🎂</div>
+                            <span class="font-semibold text-gray-700">Lời chúc mừng sinh nhật</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center shrink-0">📚</div>
+                            <span class="font-semibold text-gray-700">Kiến thức học tập</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center shrink-0">🎨</div>
+                            <span class="font-semibold text-gray-700">Sở thích cá nhân (vẽ, hát)</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center shrink-0">💝</div>
+                            <span class="font-semibold text-gray-700">Dự án thiện nguyện</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- KHÔNG NÊN -->
+                <div class="section-hidden bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl p-8 shadow-lg border border-red-200" style="transition-delay: 0.15s">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center">
+                            <i data-lucide="thumbs-down" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-heading font-800 text-2xl text-red-800">KHÔNG NÊN Đăng ❌</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">🔐</div>
+                            <span class="font-semibold text-gray-700">Thông tin cá nhân nhạy cảm</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">😤</div>
+                            <span class="font-semibold text-gray-700">Lời lẽ trêu chọc / bêu rếu bạn bè</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">📢</div>
+                            <span class="font-semibold text-gray-700">Tin đồn thất thiệt</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">💥</div>
+                            <span class="font-semibold text-gray-700">Nội dung bạo lực</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-white rounded-xl p-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center shrink-0">📍</div>
+                            <span class="font-semibold text-gray-700">Vị trí hiện tại của bạn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Câu chuyện Khởi động -->
+    <section class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 section-hidden">
+                <span class="inline-block bg-orange-100 text-orange-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">📖 HOẠT ĐỘNG KHỞI ĐỘNG</span>
+                <h2 class="font-heading font-900 text-3xl sm:text-4xl text-gray-800">Bài Học Của M</h2>
+            </div>
+            <div class="section-hidden">
+                <div class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-8 md:p-12 shadow-lg border border-orange-200">
+                    <div class="grid md:grid-cols-5 gap-8 items-center">
+                        <div class="md:col-span-2">
+                            <img src="http://static.photos/education/640x360/42" alt="Câu chuyện của M" class="rounded-xl shadow-md w-full">
+                        </div>
+                        <div class="md:col-span-3">
+                            <div class="flex items-center gap-2 mb-4">
+                                <i data-lucide="book-open" class="w-5 h-5 text-orange-600"></i>
+                                <span class="font-bold text-orange-700">Câu chuyện</span>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed mb-6">
+                                Bạn <strong class="text-orange-700">M</strong> vì trêu chọc bạn <strong class="text-blue-700">B</strong> trên mạng xã hội mà khiến B sợ hãi, buồn bã và không dám đi học. Sau khi được cô giáo nhắc nhở, M nhận ra lỗi sai của mình...
+                            </p>
+                            <div class="space-y-4">
+                                <div class="bg-white rounded-xl p-4 shadow-sm">
+                                    <p class="font-bold text-orange-800 mb-1">🤔 Câu hỏi 1:</p>
+                                    <p class="text-gray-600">Hành động của M đã gây ra hậu quả gì cho bạn B?</p>
+                                </div>
+                                <div class="bg-white rounded-xl p-4 shadow-sm">
+                                    <p class="font-bold text-orange-800 mb-1">💭 Câu hỏi 2:</p>
+                                    <p class="text-gray-600">Nếu là M, sau khi được cô giáo nhắc nhở, em sẽ làm gì để sửa lỗi?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trò chơi Đèn Xanh - Đèn Đỏ -->
+    <section id="trochoi" class="py-20 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 section-hidden">
+                <span class="inline-block bg-purple-100 text-purple-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">🎮 TRÒ CHƠI TƯƠNG TÁC</span>
+                <h2 class="font-heading font-900 text-3xl sm:text-4xl text-gray-800">Đèn Xanh — Đèn Đỏ</h2>
+                <p class="text-gray-600 mt-3 max-w-lg mx-auto">Giơ thẻ <span class="text-green-600 font-bold">Xanh (Nên đăng)</span> hoặc <span class="text-red-600 font-bold">Đỏ (Không nên đăng)</span> cho mỗi tình huống!</p>
+            </div>
+
+            <!-- Score & Progress -->
+            <div class="section-hidden mb-8">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="font-bold text-gray-700">Tiến độ: <span id="progressText" class="text-indigo-600">0/14</span></span>
+                    <div class="flex items-center gap-4">
+                        <span class="text-green-600 font-bold">✅ <span id="correctCount">0</span></span>
+                        <span class="text-red-600 font-bold">❌ <span id="wrongCount">0</span></span>
+                    </div>
+                </div>
+                <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Current Scenario -->
+            <div class="section-hidden">
+                <div id="scenarioCard" class="scenario-card bg-white rounded-2xl p-8 md:p-12 shadow-xl border-2 border-gray-200 text-center min-h-[200px] flex flex-col items-center justify-center">
+                    <div id="scenarioNumber" class="text-sm font-bold text-indigo-500 mb-2">Tình huống 1/14</div>
+                    <p id="scenarioText" class="font-heading font-800 text-2xl sm:text-3xl text-gray-800 mb-2"></p>
+                    <p id="scenarioExplanation" class="text-gray-500 text-sm mt-2 hidden"></p>
+                </div>
+
+                <!-- Answer Buttons -->
+                <div id="answerButtons" class="flex flex-col sm:flex-row gap-4 mt-8 justify-center">
+                    <button onclick="answerScenario(true)" class="traffic-light-btn flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-heading font-800 text-xl px-10 py-5 rounded-2xl shadow-lg shadow-green-200">
+                        <i data-lucide="circle-check" class="w-7 h-7"></i>
+                        Đèn Xanh
+                        <span class="text-green-200 text-sm font-semibold">(Nên đăng)</span>
+                    </button>
+                    <button onclick="answerScenario(false)" class="traffic-light-btn flex items-center justify-center gap-3 bg-red-500 hover:bg-red-600 text-white font-heading font-800 text-xl px-10 py-5 rounded-2xl shadow-lg shadow-red-200">
+                        <i data-lucide="circle-x" class="w-7 h-7"></i>
+                        Đèn Đỏ
+                        <span class="text-red-200 text-sm font-semibold">(Không nên)</span>
+                    </button>
+                </div>
+
+                <!-- Next button -->
+                <div id="nextBtnWrap" class="hidden mt-6 text-center">
+                    <button onclick="nextScenario()" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3 rounded-xl transition-all hover:scale-105">
+                        Tình huống tiếp theo
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Game Complete -->
+                <div id="gameComplete" class="hidden mt-8">
+                    <div class="bg-white rounded-2xl p-8 md:p-12 shadow-xl border-2 border-indigo-200 text-center animate-scale-in">
+                        <div class="text-6xl mb-4">🏆</div>
+                        <h3 class="font-heading font-900 text-3xl text-indigo-800 mb-3">Hoàn Thành Trò Chơi!</h3>
+                        <p class="text-gray-600 mb-2">Bạn đã trả lời đúng <span id="finalCorrect" class="text-green-600 font-bold">0</span>/14 tình huống</p>
+                        <p id="resultMessage" class="text-lg font-semibold mb-6"></p>
+                        <button onclick="restartGame()" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl transition-all hover:scale-105">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                            Chơi lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hoạt động lành mạnh -->
+    <section id="hoatdong" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 section-hidden">
+                <span class="inline-block bg-teal-100 text-teal-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">🌟 CƯ DÂN MẠNG THÔNG THÁI</span>
+                <h2 class="font-heading font-900 text-3xl sm:text-4xl text-gray-800">Hoạt Động Lành Mạnh Trên Internet</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="section-hidden group bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all border border-blue-100 hover:-translate-y-1">
+                    <img src="http://static.photos/education/320x240/10" alt="Học trực tuyến" class="rounded-xl mb-4 w-full h-40 object-cover">
+                    <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-heading font-800 text-lg mb-2 text-blue-800">Học trực tuyến</h3>
+                    <p class="text-gray-600 text-sm">Tham gia khóa học Toán, Anh văn, Lập trình... trên các nền tảng uy tín</p>
+                </div>
+                <div class="section-hidden group bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all border border-purple-100 hover:-translate-y-1" style="transition-delay:0.1s">
+                    <img src="http://static.photos/craft/320x240/25" alt="DIY" class="rounded-xl mb-4 w-full h-40 object-cover">
+                    <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="scissors" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-heading font-800 text-lg mb-2 text-purple-800">Video DIY</h3>
+                    <p class="text-gray-600 text-sm">Xem hướng dẫn làm đồ thủ công, nấu ăn, vẽ tranh... sáng tạo mỗi ngày</p>
+                </div>
+                <div class="section-hidden group bg-gradient-to-br from-emerald-50 to-green-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all border border-green-100 hover:-translate-y-1" style="transition-delay:0.2s">
+                    <img src="http://static.photos/wellness/320x240/33" alt="Viết blog" class="rounded-xl mb-4 w-full h-40 object-cover">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="pen-line" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-heading font-800 text-lg mb-2 text-emerald-800">Viết Blog</h3>
+                    <p class="text-gray-600 text-sm">Ghi chép nhật ký học tập, chia sẻ trải nghiệm và kinh nghiệm bản thân</p>
+                </div>
+                <div class="section-hidden group bg-gradient-to-br from-rose-50 to-orange-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all border border-rose-100 hover:-translate-y-1" style="transition-delay:0.3s">
+                    <img src="http://static.photos/people/320x240/55" alt="Thiện nguyện" class="rounded-xl mb-4 w-full h-40 object-cover">
+                    <div class="w-12 h-12 bg-rose-500 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="hand-heart" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h3 class="font-heading font-800 text-lg mb-2 text-rose-800">Thiện nguyện</h3>
+                    <p class="text-gray-600 text-sm">Tham gia nhóm thiện nguyện uy tín, lan tỏa yêu thương cộng đồng</p>
+                </div>
+            </div>
+
+            <!-- Bảng quy tắc nhóm -->
+            <div class="mt-16 section-hidden">
+                <div class="text-center mb-10">
+                    <span class="inline-block bg-violet-100 text-violet-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">📝 HOẠT ĐỘNG NHÓM</span>
+                    <h2 class="font-heading font-900 text-3xl text-gray-800">Bảng Quy Tắc Văn Hóa Mạng</h2>
+                    <p class="text-gray-600 mt-2">Chia lớp thành 4 nhóm — mỗi nhóm thiết kế một bộ quy tắc!</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border-2 border-dashed border-blue-300 hover:border-blue-500 transition-colors">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">1</div>
+                            <span class="font-bold text-blue-800">Nhóm 1</span>
+                        </div>
+                        <h4 class="font-heading font-800 text-lg mb-2">🔒 Quy tắc Bảo mật</h4>
+                        <p class="text-gray-500 text-sm">Quy tắc bảo vệ thông tin cá nhân trên mạng</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border-2 border-dashed border-purple-300 hover:border-purple-500 transition-colors">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">2</div>
+                            <span class="font-bold text-purple-800">Nhóm 2</span>
+                        </div>
+                        <h4 class="font-heading font-800 text-lg mb-2">💬 Bình luận Lịch sự</h4>
+                        <p class="text-gray-500 text-sm">Quy tắc ứng xử khi bình luận trên mạng</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border-2 border-dashed border-green-300 hover:border-green-500 transition-colors">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">3</div>
+                            <span class="font-bold text-green-800">Nhóm 3</span>
+                        </div>
+                        <h4 class="font-heading font-800 text-lg mb-2">📤 Chia sẻ An toàn</h4>
+                        <p class="text-gray-500 text-sm">Quy tắc đăng tải nội dung lành mạnh</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border-2 border-dashed border-rose-300 hover:border-rose-500 transition-colors">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 bg-rose-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">4</div>
+                            <span class="font-bold text-rose-800">Nhóm 4</span>
+                        </div>
+                        <h4 class="font-heading font-800 text-lg mb-2">🤝 Tôn trọng Bạn bè</h4>
+                        <p class="text-gray-500 text-sm">Quy tắc tôn trọng người khác trực tuyến</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nhật ký số -->
+    <section id="nhatky" class="py-20 bg-gradient-to-br from-slate-50 to-indigo-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 section-hidden">
+                <span class="inline-block bg-indigo-100 text-indigo-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">📓 THỰC HÀNH</span>
+                <h2 class="font-heading font-900 text-3xl sm:text-4xl text-gray-800">Nhật Ký Số Của Em</h2>
+                <p class="text-gray-600 mt-3">Ghi lại hoạt động lành mạnh bạn đã làm trên Internet</p>
+            </div>
+            <div class="section-hidden">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <!-- Header -->
+                    <div class="hero-gradient p-6 text-white">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                                <i data-lucide="notebook-pen" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-800 text-lg">Nhật ký học tập trực tuyến</h3>
+                                <p class="text-white/70 text-sm">Điền thông tin bên dưới ✨</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Form -->
+                    <div class="p-6 md:p-8 space-y-6">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-2">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-indigo-500"></i>
+                                    1. Hoạt động lành mạnh em đã làm gần đây trên Internet
+                                </span>
+                            </label>
+                            <input id="diaryActivity" type="text" placeholder="Ví dụ: Học vẽ qua YouTube, Đọc sách trên mạng..." class="diary-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:outline-none transition-all text-gray-700 font-medium">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-2">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="gift" class="w-4 h-4 text-green-500"></i>
+                                    2. Lợi ích em nhận được
+                                </span>
+                            </label>
+                            <input id="diaryBenefit" type="text" placeholder="Ví dụ: Vẽ đẹp hơn, thư giãn hơn, biết thêm kiến thức..." class="diary-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:outline-none transition-all text-gray-700 font-medium">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-2">
+                                <span class="flex items-center gap-2">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-purple-500"></i>
+                                    3. Em sẽ làm gì để bảo mật thông tin cá nhân?
+                                </span>
+                            </label>
+                            <input id="diaryPrivacy" type="text" placeholder="Ví dụ: Không chia sẻ mật khẩu, kiểm tra quyền riêng tư..." class="diary-input w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:outline-none transition-all text-gray-700 font-medium">
+                        </div>
+                        <button onclick="saveDiary()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-3 rounded-xl transition-all hover:scale-[1.02] shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="save" class="w-5 h-5"></i>
+                            Lưu Nhật Ký
+                        </button>
+                    </div>
+                    <!-- Saved entries -->
+                    <div id="diaryEntries" class="hidden border-t bg-gray-50 p-6 md:p-8">
+                        <h4 class="font-heading font-800 text-lg mb-4 text-gray-800 flex items-center gap-2">
+                            <i data-lucide="bookmark" class="w-5 h-5 text-indigo-500"></i>
+                            Nhật ký đã lưu
+                        </h4>
+                        <div id="diaryList" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thực hành tại chỗ -->
+            <div class="section-hidden mt-10">
+                <div class="bg-gradient-to-r from-teal-600 to-emerald-700 rounded-2xl p-8 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative z-10">
+                        <h3 class="font-heading font-800 text-xl mb-4 flex items-center gap-2">
+                            <i data-lucide="laptop" class="w-6 h-6"></i>
+                            Thực Hành Tại Chỗ
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5 text-teal-200"></i>
+                                <p>Kiểm tra quyền riêng tư trên tài khoản mạng xã hội của bạn</p>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5 text-teal-200"></i>
+                                <p>Thực hành xóa một bình luận không phù hợp</p>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5 text-teal-200"></i>
+                                <p>Đổi mật khẩu thành mật khẩu mạnh hơn (có chữ hoa, số, ký tự đặc biệt)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thông điệp ghi nhớ -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 section-hidden">
+                <span class="inline-block bg-pink-100 text-pink-700 font-bold text-sm px-4 py-1.5 rounded-full mb-4">💌 THÔNG ĐIỆP GHI NHỚ</span>
+            </div>
+            <div class="section-hidden">
+                <div class="quote-box rounded-2xl p-10 md:p-14 text-white text-center shadow-2xl">
+                    <div class="relative z-10">
+                        <div class="text-5xl mb-6">🌟</div>
+                        <p class="font-heading font-800 text-xl sm:text-2xl md:text-3xl leading-relaxed mb-6">
+                            Trước khi đăng tải lên mạng<br>
+                            <span class="text-yellow-300">— Nhớ nghĩ kỹ thật lâu</span><br>
+                            Đừng để phút bốc bột<br>
+                            <span class="text-pink-300">— Gây chuyện không đâu</span><br>
+                            Hãy lan tỏa điều tốt đẹp<br>
+                            <span class="text-green-300">— Gửi yêu thương thật nhiều!</span>
+                        </p>
+                        <div class="flex justify-center gap-3 flex-wrap">
+                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold">🛡️ An toàn</span>
+                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold">💛 Tôn trọng</span>
+                            <span class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-semibold">🌿 Lành mạnh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-8 h-8 rounded-lg hero-gradient flex items-center justify-center">
+                    <i data-lucide="globe" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="font-heading font-800 text-white">Văn Hóa Mạng Lành Mạnh</span>
+            </div>
+            <p class="text-sm mb-2">Bài học: Xây dựng Văn hóa & Lối sống Lành mạnh trên Mạng Xã Hội</p>
+            <p class="text-xs text-gray-500">🛡️ Hãy trở thành cư dân mạng thông thái — Lan tỏa điều tốt đẹp mỗi ngày! 🌟</p>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ========== MOBILE MENU ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ========== NAVBAR SCROLL EFFECT ==========
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+
+        // ========== INTERSECTION OBSERVER (Scroll animations) ==========
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                    entry.target.classList.remove('section-hidden');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.section-hidden').forEach(el => observer.observe(el));
+
+        // ========== TRÒ CHƠI ĐÈN XANH - ĐÈN ĐỎ ==========
+        const scenarios = [
+            { text: '📍 Địa chỉ nhà bạn', answer: false, explanation: 'Kẻ xấu có thể tìm đến nhà bạn!' },
+            { text: '📖 Cảm nghĩ về một cuốn sách hay', answer: true, explanation: 'Chia sẻ kiến thức là điều tốt!' },
+            { text: '🔑 Mật khẩu Wifi nhà bạn', answer: false, explanation: 'Mật khẩu là thông tin riêng tư!' },
+            { text: '🎨 Bức tranh bạn vừa vẽ xong', answer: true, explanation: 'Chia sẻ sở thích lành mạnh!' },
+            { text: '📱 Số điện thoại cá nhân', answer: false, explanation: 'Không bao giờ tiết lộ số điện thoại!' },
+            { text: '🎂 Lời chúc mừng sinh nhật bạn', answer: true, explanation: 'Lan tỏa yêu thương thôi!' },
+            { text: '🏥 Lịch khám bệnh của bạn', answer: false, explanation: 'Thông tin y tế là riêng tư!' },
+            { text: '📚 Bài học Toán hay trên Khan Academy', answer: true, explanation: 'Chia sẻ kiến thức học tập!' },
+            { text: '😤 Lời trêu chọc bạn bè trên mạng', answer: false, explanation: 'Cyberbullying là hành vi sai!' },
+            { text: '💝 Hoạt động thiện nguyện bạn tham gia', answer: true, explanation: 'Lan tỏa điều tốt đẹp!' },
+            { text: '💳 Số thẻ ngân hàng của bố mẹ', answer: false, explanation: 'Tuyệt đối không tiết lộ!' },
+            { text: '🎵 Bài hát bạn vừa học hát', answer: true, explanation: 'Chia sẻ tài năng cá nhân!' },
+            { text: '📢 Tin đồn chưa kiểm chứng', answer: false, explanation: 'Không lan truyền tin giả!' },
+            { text: '🔧 Video DIY bạn vừa làm', answer: true, explanation: 'Chia sẻ sáng tạo lành mạnh!' },
+        ];
+
+        let currentScenario = 0;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+
+        function loadScenario() {
+            const s = scenarios[currentScenario];
+            document.getElementById('scenarioNumber').textContent = `Tình huống ${currentScenario + 1}/14`;
+            document.getElementById('scenarioText').textContent = s.text;
+            document.getElementById('scenarioExplanation').classList.add('hidden');
+            document.getElementById('scenarioCard').className = 'scenario-card bg-white rounded-2xl p-8 md:p-12 shadow-xl border-2 border-gray-200 text-center min-h-[200px] flex flex-col items-center justify-center';
+            document.getElementById('answerButtons').classList.remove('hidden');
+            document.getElementById('nextBtnWrap').classList.add('hidden');
+        }
+
+        function answerScenario(isGreen) {
+            const s = scenarios[currentScenario];
+            const isCorrect = isGreen === s.answer;
+
+            if (isCorrect) {
+                correctAnswers++;
+                document.getElementById('scenarioCard').classList.add(isGreen ? 'answered-green' : 'answered-red');
+            } else {
+                wrongAnswers++;
+                document.getElementById('scenarioCard').classList.add(isGreen ? 'answered-red' : 'answered-green');
+            }
+
+            // Show explanation
+            const explanationEl = document.getElementById('scenarioExplanation');
+            explanationEl.textContent = (isCorrect ? '✅ Chính xác! ' : '❌ Chưa đúng! ') + s.explanation;
+            explanationEl.classList.remove('hidden');
+
+            // Update counts
+            document.getElementById('correctCount').textContent = correctAnswers;
+            document.getElementById('wrongCount').textContent = wrongAnswers;
+            document.getElementById('progressText').textContent = `${currentScenario + 1}/14`;
+            document.getElementById('progressBar').style.width = `${((currentScenario + 1) / 14) * 100}%`;
+
+            // Hide answer buttons, show next
+            document.getElementById('answerButtons').classList.add('hidden');
+            if (currentScenario < 13) {
+                document.getElementById('nextBtnWrap').classList.remove('hidden');
+            } else {
+                // Game complete
+                document.getElementById('finalCorrect').textContent = correctAnswers;
+                let msg = '';
+                if (correctAnswers >= 12) msg = '🎉 Xuất sắc! Bạn là cư dân mạng thông thái!';
+                else if (correctAnswers >= 9) msg = '👍 Tốt lắm! Bạn đã nắm rõ quy tắc an toàn!';
+                else msg = '💪 Cố gắng hơn! Hãy ôn lại các quy tắc nhé!';
+                document.getElementById('resultMessage').textContent = msg;
+                document.getElementById('gameComplete').classList.remove('hidden');
+                lucide.createIcons();
+            }
+        }
+
+        function nextScenario() {
+            currentScenario++;
+            loadScenario();
+        }
+
+        function restartGame() {
+            currentScenario = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            document.getElementById('correctCount').textContent = 0;
+            document.getElementById('wrongCount').textContent = 0;
+            document.getElementById('progressText').textContent = '0/14';
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('gameComplete').classList.add('hidden');
+            loadScenario();
+        }
+
+        // Initialize game
+        loadScenario();
+
+        // ========== NHẬT KÝ SỐ ==========
+        let diaryEntries = JSON.parse(localStorage.getItem('diaryEntries') || '[]');
+
+        function saveDiary() {
+            const activity = document.getElementById('diaryActivity').value.trim();
+            const benefit = document.getElementById('diaryBenefit').value.trim();
+            const privacy = document.getElementById('diaryPrivacy').value.trim();
+
+            if (!activity || !benefit) {
+                showToast('Vui lòng điền ít nhất hoạt động và lợi ích! 📝', 'warning');
+                return;
+            }
+
+            const entry = {
+                id: Date.now(),
+                activity,
+                benefit,
+                privacy: privacy || '(Chưa điền)',
+                date: new Date().toLocaleDateString('vi-VN'),
+            };
+
+            diaryEntries.unshift(entry);
+            localStorage.setItem('diaryEntries', JSON.stringify(diaryEntries));
+
+            // Clear inputs
+            document.getElementById('diaryActivity').value = '';
+            document.getElementById('diaryBenefit').value = '';
+            document.getElementById('diaryPrivacy').value = '';
+
+            renderDiary();
+            showToast('Đã lưu nhật ký thành công! 🎉', 'success');
+        }
+
+        function renderDiary() {
+            const container = document.getElementById('diaryEntries');
+            const list = document.getElementById('diaryList');
+
+            if (diaryEntries.length === 0) {
+                container.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            list.innerHTML = diaryEntries.map(e => `
+                <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-100 animate-scale-in">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-gray-400">${e.date}</span>
+                        <button onclick="deleteDiary(${e.id})" class="text-red-400 hover:text-red-600 transition-colors">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p class="font-semibold text-gray-700">✨ ${e.activity}</p>
+                    <p class="text-gray-600 text-sm">🎁 ${e.benefit}</p>
+                    <p class="text-gray-500 text-sm">🛡️ ${e.privacy}</p>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function deleteDiary(id) {
+            diaryEntries = diaryEntries.filter(e => e.id !== id);
+            localStorage.setItem('diaryEntries', JSON.stringify(diaryEntries));
+            renderDiary();
+            showToast('Đã xóa nhật ký! 🗑️', 'info');
+        }
+
+        // Initialize diary
+        renderDiary();
+
+        // ========== TOAST NOTIFICATIONS ==========
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-green-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500',
+                error: 'bg-red-500',
+            };
+            const toast = document.createElement('div');
+            toast.className = `toast ${colors[type]} text-white px-5 py-3 rounded-xl shadow-lg font-semibold text-sm`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
